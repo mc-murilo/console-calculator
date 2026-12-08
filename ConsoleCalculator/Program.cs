@@ -5,8 +5,8 @@ class Program
     {
         Console.WriteLine("--------Calculadora--------");
 
-        Console.WriteLine("Digite qual operação deseja realizar: ");
         Console.WriteLine("1. Soma\n2. Subtração\n3. Multiplicação\n4. Divisão\n5. Raiz");
+        Console.Write("Digite qual operação deseja realizar: ");
 
         // Loop para garantir que o usuário irá digitar um valor correto.
         int operacao = 0;
@@ -17,24 +17,25 @@ class Program
             if (int.TryParse(valorDigitado, out operacao) && operacao >= 1 && operacao <= 5)
                 break;
             else
-                Console.WriteLine("Entrada inválida. Tente novamente.\n");
+                Console.Write("Entrada inválida. Digite novamente: ");
         }
 
-        string? numero1 = null;
-        string? numero2 = null;
+        Console.WriteLine("");
 
         // Se não for raiz, pede dois números. Se for, pede somente um número.
+        double numero1 = 0;
+        double numero2 = 0;
         if (operacao != 5)
         {
             Console.Write("Digite o primeiro número: ");
-            numero1 = Console.ReadLine();
+            numero1 = LerNumero();
             Console.Write("Digite o segundo número: ");
-            numero2 = Console.ReadLine();
+            numero2 = LerNumero();
         }
         else
         {
             Console.Write("Digite o número: ");
-            numero1 = Console.ReadLine();
+            numero1 = LerNumero();
         }
 
         double resultado = 0;
@@ -52,5 +53,22 @@ class Program
                 break;
         }
 
+    }
+
+    // Método para ler e validar os números da operação.
+    static double LerNumero()
+    {
+        while (true)
+        {
+            string? valorDigitado = Console.ReadLine();
+            if (double.TryParse(valorDigitado, out double valor))
+            {
+                return valor;
+            }
+            else
+            {
+                Console.Write("Entrada inválida. Digite o número novamente: ");
+            }
+        }            
     }
 }
