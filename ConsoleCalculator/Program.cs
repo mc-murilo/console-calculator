@@ -7,13 +7,24 @@ class Program
 
         Console.WriteLine("Digite qual operação deseja realizar: ");
         Console.WriteLine("1. Soma\n2. Subtração\n3. Multiplicação\n4. Divisão\n5. Raiz");
-        string? operacao = Console.ReadLine();
+
+        // Loop para garantir que o usuário irá digitar um valor correto.
+        int operacao = 0;
+        while (true)
+        {
+        string? valorDigitado = Console.ReadLine();
+
+            if (int.TryParse(valorDigitado, out operacao) && operacao >= 1 && operacao <= 5)
+                break;
+            else
+                Console.WriteLine("Entrada inválida. Tente novamente.\n");
+        }
 
         string? numero1 = null;
         string? numero2 = null;
 
         // Se não for raiz, pede dois números. Se for, pede somente um número.
-        if (operacao != "5")
+        if (operacao != 5)
         {
             Console.Write("Digite o primeiro número: ");
             numero1 = Console.ReadLine();
@@ -29,20 +40,17 @@ class Program
         double resultado = 0;
         switch (operacao)
         {
-            case"1":
+            case 1:
                 break;
-            case "2":
+            case 2:
                 break;
-            case "3":
+            case 3:
                 break;
-            case "4":
+            case 4:
                 break;
-            case "5":
-                break;
-            default:
+            case 5:
                 break;
         }
-
 
     }
 }
