@@ -5,7 +5,7 @@ class Program
     {
         Console.WriteLine("--------Calculadora--------");
 
-        Console.WriteLine("1. Soma\n2. Subtração\n3. Multiplicação\n4. Divisão\n5. Raiz");
+        Console.WriteLine("1. Soma\n2. Subtração\n3. Multiplicação\n4. Divisão\n5. Raiz Quadrada");
         Console.Write("Digite qual operação deseja realizar: ");
 
         // Loop para garantir que o usuário irá digitar um valor correto.
@@ -38,18 +38,24 @@ class Program
             numero1 = LerNumero();
         }
 
+        // Switch para realizar as operações
         double resultado = 0;
         switch (operacao)
         {
             case 1:
+                resultado = numero1 + numero2;
                 break;
             case 2:
+                resultado = numero1 - numero2;
                 break;
             case 3:
+                resultado = numero1 * numero2;
                 break;
             case 4:
+                
                 break;
             case 5:
+                
                 break;
         }
 
