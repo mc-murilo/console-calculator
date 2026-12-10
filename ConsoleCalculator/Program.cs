@@ -21,6 +21,8 @@ class Program
                 else
                     Console.Write("Entrada inválida. Digite novamente: ");
             }
+
+            Console.WriteLine();
             
             double numero1 = 0;
             double numero2 = 0;
