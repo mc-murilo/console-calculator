@@ -9,6 +9,7 @@ Calculadora de console em C# com as quatro operações básicas e raiz quadrada.
 - Validação de entradas inválidas
 - Bloqueio de divisão por zero
 - Bloqueio de raiz de número negativo
+- Confirmação ao final de cada operação para continuar ou encerrar o programa
 
 ## Tecnologias
 
@@ -37,4 +38,9 @@ Digite o primeiro número: 5
 Digite o segundo número: 3
 
 5 mais 3 é igual a 8
+
+Deseja realizar outra operação? (s/n)
+n
+
+Obrigado por usar o sistema!
 ```
