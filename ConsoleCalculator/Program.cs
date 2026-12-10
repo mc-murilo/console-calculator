@@ -31,6 +31,16 @@ class Program
             numero1 = LerNumero();
             Console.Write("Digite o segundo número: ");
             numero2 = LerNumero();
+
+            // Impede o divisor de ser zero
+            if(operacao == 4)
+            {
+                while (numero2 == 0)
+                {
+                    Console.Write("O divisor não pode ser zero. Digite novamente: ");
+                    numero2 = LerNumero();
+                }
+            }
         }
         else
         {
@@ -52,13 +62,12 @@ class Program
                 resultado = numero1 * numero2;
                 break;
             case 4:
-                
+                resultado = numero1 / numero2;
                 break;
             case 5:
                 
                 break;
         }
-
     }
 
     // Método para ler e validar os números da operação.
@@ -68,13 +77,9 @@ class Program
         {
             string? valorDigitado = Console.ReadLine();
             if (double.TryParse(valorDigitado, out double valor))
-            {
                 return valor;
-            }
             else
-            {
                 Console.Write("Entrada inválida. Digite o número novamente: ");
-            }
         }            
     }
 }
